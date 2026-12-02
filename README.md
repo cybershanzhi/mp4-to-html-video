@@ -1,22 +1,31 @@
+<div align="center">
+
 # mp4-to-html-video
 
-An AI Agent Skill and zero-dependency toolkit to deconstruct any motion-graphics / programmatic `.mp4` (or lightweight `.zip` Video Agent Pack) into **deterministic, frame-accurate HTML / CSS / SVG / Canvas web video code**, then render it back to MP4 via headless Chrome (CDP) + FFmpeg.
+**Deconstruct any motion-graphics MP4 into deterministic, frame-accurate HTML / CSS / SVG / Canvas web video code.**
 
-一个面向 AI Agent 的程序化网页视频复刻 Skill 与零依赖工具包：将任意动效 / MG / UI 演示类 MP4（或轻量级 `.zip` 视频分析包）逆向拆解为**确定性、帧级精准的 HTML / CSS / SVG / Canvas 网页视频代码**，并通过无头 Chrome（CDP）+ FFmpeg 逐帧渲染导出。
+**English** | [简体中文](./README.zh-CN.md)
 
-## Best For / 适用场景
+</div>
 
-- Motion graphics, kinetic typography, charts, data visualizations, UI/HUD animations, and 2D/2.5D programmatic worlds.
-- 动效视频（MG 动画）、动态排版、数据图表、产品 UI 演示、2D/2.5D 程序化网页视频的 1:1 复刻或模板迁移。
+---
 
-## Features / 核心特性
+An AI Agent Skill and zero-dependency toolkit to analyze, deconstruct, and frame-accurately replicate programmatic web videos — accepting either a raw video file (`.mp4` / `.mov` / `.mkv`) or a lightweight `.zip` **Video Agent Pack**, then rendering the recreated HTML video back to MP4 via headless Chrome (CDP) + FFmpeg.
 
-- **Dual Input Support / 双输入支持**: Auto-detects raw videos (`.mp4`/`.mov`/`.mkv`) or pre-packaged `.zip` Video Agent Packs (`BRIEF.md`, `MANIFEST.json`, `contact_sheet.jpg`, keyframes, audio).
-- **Forensic Video Deconstruction / 视频深度拆解**: Extracts exact resolution, FPS, scene cuts, flash/blackout/fade markers, beat onset peaks, color palettes, contact sheets, and crisp scene keyframes via `video_pack.py` / `analyze_video.py`.
-- **Deterministic Frame-by-Frame HTML Rendering / 确定性逐帧渲染**: Drives headless Chrome via Chrome DevTools Protocol (`render_cdp.mjs`), calling `window.renderAtFrame(frameIdx)` frame-by-frame and piping directly into FFmpeg with audio muxing.
-- **Keyframe Self-Review Loop / 关键帧自检闭环**: Previews representative frames per scene before full export to catch layout, compositing, typography, or mirroring issues early.
+## Best For
 
-## Structure / 目录结构
+- Motion graphics (MG), kinetic typography, charts, and data visualizations
+- Product UI / HUD animations and explainer videos
+- 2D / 2.5D programmatic web animations (1:1 replication or template transfer onto a new topic)
+
+## Features
+
+- **Dual Input Support**: Auto-detects raw videos (`.mp4` / `.mov` / `.mkv`) or pre-packaged `.zip` Video Agent Packs (`BRIEF.md`, `MANIFEST.json`, `contact_sheet.jpg`, keyframes, and audio).
+- **Forensic Video Deconstruction**: Extracts exact resolution, FPS, scene cuts, flash/blackout/fade markers, beat onset peaks, color palettes, contact sheets, and crisp scene keyframes via `video_pack.py` / `analyze_video.py`.
+- **Deterministic Frame-by-Frame Rendering**: Drives headless Chrome via Chrome DevTools Protocol (`render_cdp.mjs`), invoking `window.renderAtFrame(frameIdx)` frame-by-frame and piping directly into FFmpeg with audio muxing.
+- **Keyframe Self-Review Loop**: Previews representative frames per scene before full export to catch layout, compositing, typography, or mirroring issues early.
+
+## Structure
 
 ```text
 .
@@ -30,7 +39,7 @@ An AI Agent Skill and zero-dependency toolkit to deconstruct any motion-graphics
     └── render_cdp.mjs            # Deterministic frame-by-frame CDP renderer + FFmpeg muxer
 ```
 
-## Installation / 安装方式
+## Installation
 
 Clone this repository into your project's `.agents/skills/replicate-video` directory (or global skills directory):
 
@@ -38,13 +47,13 @@ Clone this repository into your project's `.agents/skills/replicate-video` direc
 git clone https://github.com/cybershanzhi/mp4-to-html-video.git .agents/skills/replicate-video
 ```
 
-Or install via skills CLI (if using `npx skills`):
+Or install via the skills CLI:
 
 ```bash
 npx skills add cybershanzhi/mp4-to-html-video
 ```
 
-## Requirements / 环境依赖
+## Requirements
 
 - Python 3 (standard library only)
 - Node.js (for `render_cdp.mjs`)
